@@ -1,5 +1,20 @@
 package edu.oop.guild.seal;
 
-public class GlowStoneSeal {
+import java.util.Objects;
 
+public class GlowStoneSeal implements PackageSeal {
+	private int durability;
+	public GlowStoneSeal() {
+		durability = 12;
+	}
+	
+	@Override
+	public int durability() {
+		return durability;
+	}
+	
+	public String apply(String string) {
+		Objects.requireNonNull(string);
+		return "◆ " + string + " ◆";
+	}
 }

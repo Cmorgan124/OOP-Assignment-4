@@ -3,7 +3,7 @@ package edu.oop.guild.creature;
 import edu.oop.guild.model.RealmType;
 import edu.oop.guild.model.DeliveryRequest;
 
-public class Creature {
+public abstract class Creature {
 	protected String name;
 	protected int carryingCapacityKg;
 	protected RealmType nativeRealm;

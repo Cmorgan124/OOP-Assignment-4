@@ -1,5 +1,6 @@
 package edu.oop.guild.seal;
 
-public class PackageSeal {
-
+public interface PackageSeal {
+	public int durability();
+	public String apply(String string);
 }
