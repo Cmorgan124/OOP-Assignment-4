@@ -2,9 +2,6 @@ package edu.oop.guild.model;
 
 import java.util.Objects;
 
-import edu.oop.guild.model.PackageType;
-import edu.oop.guild.model.RealmType;
-
 public class DeliveryRequest {
 	private PackageType packageType;
 	private int weightKg;
