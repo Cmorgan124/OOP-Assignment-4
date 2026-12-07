@@ -1,5 +1,7 @@
 package edu.oop.guild.model;
 
-public class PackageType {
-
+public enum PackageType {
+	FOOD,
+	POTION,
+	ARTIFACT
 }
