@@ -1,7 +1,17 @@
 package edu.oop.guild.model;
 
 public enum PackageType {
-	FOOD,
-	POTION,
-	ARTIFACT
+	FOOD("Snack crate"),
+	POTION("Potion case"),
+	ARTIFACT("Ancient artifact");
+	
+	private final String label;
+	
+	private PackageType(String label) {
+		this.label = label;
+	}
+	
+	public String label() {
+		return label;
+	}
 }
