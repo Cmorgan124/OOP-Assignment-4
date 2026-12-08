@@ -1,5 +1,13 @@
 package edu.oop.guild.factory;
 
-public class RealmFactoryProvider {
+import java.util.Objects;
 
+import edu.oop.guild.model.RealmType;
+
+public class RealmFactoryProvider {
+	public RealmFactory forRealm(RealmType realmType) {
+		Objects.requireNonNull(realmType);
+		if (realmType == RealmType.SKY) return new SkyRealmFactory();
+		return new UndergroundRealmFactory();
+	}
 }
