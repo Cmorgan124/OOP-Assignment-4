@@ -9,7 +9,7 @@ public class StandardDeliveryStrategy implements DeliveryCostStrategy {
 	public int estimateCoins(DeliveryRequest request) {
 		Objects.requireNonNull(request);
 		
-		int estimate = (request.getDistanceLeagues() + request.getWeightKg()) * 3;
+		int estimate = 2 * request.getDistanceLeagues() + request.getWeightKg() + 10;
 		if (request.isFragile()) estimate += 5;
 		return estimate;
 	}
