@@ -9,7 +9,7 @@ public class ExpressDeliveryStrategy implements DeliveryCostStrategy {
 	public int estimateCoins(DeliveryRequest request) {
 		Objects.requireNonNull(request);
 		
-		int estimate = 4 * request.getDistanceLeagues() * request.getWeightKg() - 1;
+		int estimate = 25 + 4 * request.getDistanceLeagues() + 2* request.getWeightKg();
 		if (request.isFragile()) estimate += 10;
 		return estimate;
 	}
