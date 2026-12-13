@@ -24,4 +24,21 @@ public class DeliveryPlanner {
 	    }
 	
 
+	    public DeliveryPlan plan(DeliveryRequest request) {
+	        if (request == null) {
+	            throw new NullPointerException("DeliveryRequest cannot be null");
+	        }
+	        int estimatedCost = deliveryCostStrategy.estimateCoins(request);
+	        Creature courier = realmFactory.createCourier();
+	        if(courier.canCarry(request) == false) {
+	            throw new IllegalStateException("Courier cannot carry the package.");
+	        }
+	        PackageSeal seal = realmFactory.createSeal();
+	        String label = seal.apply(request.getPackageType().label() + " to " + request.getDestinationRealm().displayName());
+	        DeliveryPlan plan = new DeliveryPlan(request, courier, label, estimatedCost);
+	        guildLog.record(plan.summary());
+
+	        return plan;
+	    }
+	    
 }
