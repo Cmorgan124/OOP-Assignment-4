@@ -9,9 +9,6 @@ public class GuildLog {
 	private final List<String> logEntries;
 	
 	private GuildLog() {
-		if (GuildLog.getInstance() != null) {
-			throw new IllegalArgumentException("Instance already exists.");
-		}
 		this.logEntries = new ArrayList<>();
 	}
 	
